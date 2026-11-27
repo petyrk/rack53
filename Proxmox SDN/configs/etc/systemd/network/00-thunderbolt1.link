@@ -1,0 +1,9 @@
+# Pin thunderbolt1 to the other physical USB4 port.
+# Find your path with: udevadm info /sys/class/net/thunderbolt1 | grep ID_PATH=
+[Match]
+Path=pci-0000:00:0d.3
+Driver=thunderbolt-net
+
+[Link]
+MACAddressPolicy=none
+Name=thunderbolt1

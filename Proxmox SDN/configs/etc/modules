@@ -1,0 +1,4 @@
+# /etc/modules: kernel modules to load at boot time.
+# Thunderbolt networking for the fusion fabric
+thunderbolt
+thunderbolt-net
