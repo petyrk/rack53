@@ -2,7 +2,6 @@
 
 <!--
 VERIFY BEFORE PUBLISHING (HTML comments don't render on GitHub):
-- Replace ARTICLE_URL with the Medium or Substack link
 - configs/etc/pve/sdn/*.cfg are reconstructed from the GUI screenshots, except controllers.cfg. Replace them with `cat` output from a node.
 - fabrics.cfg shows the Thunderbolt ports unnumbered, but protium's fabric routes use next hops 10.0.12.2 and 10.0.31.1, so the real file carries interface IPs. The link table says 10.0.13.0/30 for protium–tritium; the GUI shows 10.0.31.0/30.
 - Confirm the Thunderbolt MTU is 9000 or more (`ip link show thunderbolt0`)
@@ -11,7 +10,7 @@ VERIFY BEFORE PUBLISHING (HTML comments don't render on GitHub):
 
 A three-node Proxmox VE 9 cluster with no switch in the VM data path. The nodes connect in a Thunderbolt ring, run OpenFabric (IS-IS) as the underlay, and peer iBGP EVPN between loopbacks. VMs sit on two VXLAN VNets with an anycast gateway on every node, and traffic between the VNets is routed with symmetric IRB. Protium and deuterium are exit nodes to the LAN, with protium as primary.
 
-The background and design reasoning are in the article: [Proxmox SDN: VXLAN Networking on a 3 Nodes Clusters](ARTICLE_URL). This repo has the setup steps, the configs and the test results.
+The background and design reasoning are in the article: [Proxmox SDN: VXLAN Networking on a 3 Nodes Clusters](https://53labs.substack.com/p/proxmox-sdn-evpn-vxlan-networking). This repo has the setup steps, the configs and the test results.
 
 ![fusion EVPN overview: protium, deuterium and tritium in a Thunderbolt ring with VMs as CEs, protium as primary exit to the LAN router](diagrams/fusion-evpn-overview.png)
 
